@@ -47,7 +47,7 @@ I'll be committing changes regularly as I work on different parts of the project
 |---|---|
 | Initial Setup | Created the project folder, virtual environment and installed `discord.py`. |
 | Bot Configuration | Created the Discord application and added the bot to my testing server. |
-| Further Updates | Will be updated as development progresses. |
+| Bot Connection | Connected the bot to Discord using dicord.py and configured intents and the ready event. |
 
 ---
 
