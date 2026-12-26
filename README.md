@@ -30,9 +30,9 @@ I'm developing PyMate step by step and will keep updating this section as I impl
 
 ### Planned Features
 
-- [ ] Bot connection and online status.
-- [ ] Greeting and basic response commands.
-- [ ] Help command.
+- [x] Bot connection and online status.
+- [x] Greeting and basic response commands.
+- [x] Help command.
 - [ ] Basic calculator.
 - [ ] Number guessing game.
 - [ ] Interactive Python quiz.
@@ -48,6 +48,7 @@ I'll be committing changes regularly as I work on different parts of the project
 | Initial Setup | Created the project folder, virtual environment and installed `discord.py`. |
 | Bot Configuration | Created the Discord application and added the bot to my testing server. |
 | Bot Connection | Connected the bot to Discord using dicord.py and configured intents and the ready event. |
+| Help Command | Made the help command dynamic and added welcome message for new server members. |
 
 ---
 

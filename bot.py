@@ -13,6 +13,16 @@ intents.members = True
 
 bot = discord.Client(intents=intents)
 
+commands = {
+    "!hello" : "Say hello to PyMate",
+    "!hi" : "Greet PyMate",
+    "!hey" : "Start a conversation",
+    "!bye" : "Say goodbye",
+    "!goodbye" : "Say goodbye",
+    "!see you" : "Say goodbye",
+    "!help" : "View all available commands"
+}
+
 @bot.event
 async def on_ready():
     print(f"{bot.user} is now online!")
@@ -35,7 +45,11 @@ async def on_message(message):
     elif message.content == "!bye" or message.content == "!goodbye" or message.content == "!see you":
         await message.channel.send("Goodbye! Have a great day!")
     elif message.content == "!help":
-        await message.channel.send("Here are some commands you can use:\n!hello, !hi, !hey -- Greet the bot\n!bye, !goodbye, !see you -- Leaving greetings.")
+        help_text = "Here are some commands you can use:\n"
+        for command, description in commands.items():
+            help_text += f"{command} - {description}\n"
+            
+        await message.channel.send(help_text)
 
 @bot.event
 async def on_member_join(member):
