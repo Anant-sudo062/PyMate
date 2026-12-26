@@ -20,6 +20,7 @@ commands = {
     "!bye" : "Say goodbye",
     "!goodbye" : "Say goodbye",
     "!see you" : "Say goodbye",
+    "!calc" : "Perform basic mathematical calculations",
     "!help" : "View all available commands"
 }
 
@@ -50,6 +51,36 @@ async def on_message(message):
             help_text += f"{command} - {description}\n"
             
         await message.channel.send(help_text)
+        
+    #Calculator
+    elif message.content.startswith("!calc"):
+        try:
+            parts = message.content.split()
+            if len(parts) != 4:
+                await message.channel.send("Invalid command format :\n Use : !calc number operator number")
+                return
+            num1 = float(parts[1])
+            operator = parts[2]
+            num2 = float(parts[3])
+            
+            match operator:
+                case "+":
+                    result = num1 + num2    
+                case "-":
+                    result = num1 - num2
+                case "*":
+                    result = num1 * num2
+                case "/":
+                    result = num1 / num2
+                case _:
+                    await message.channel.send("Invalid operator. Please provide valid operator.")
+                    return
+            await message.channel.send(f"Result : {result}")
+        except ValueError:
+            await message.channel.send("Please give valid numbers and an operator")
+        
+        except ZeroDivisionError:
+            await message.channel.send("Cannot divide by zero")
 
 @bot.event
 async def on_member_join(member):

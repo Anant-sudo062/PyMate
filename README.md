@@ -33,7 +33,7 @@ I'm developing PyMate step by step and will keep updating this section as I impl
 - [x] Bot connection and online status.
 - [x] Greeting and basic response commands.
 - [x] Help command.
-- [ ] Basic calculator.
+- [x] Basic calculator.
 - [ ] Number guessing game.
 - [ ] Interactive Python quiz.
 - [ ] Server information command.
@@ -49,7 +49,7 @@ I'll be committing changes regularly as I work on different parts of the project
 | Bot Configuration | Created the Discord application and added the bot to my testing server. |
 | Bot Connection | Connected the bot to Discord using dicord.py and configured intents and the ready event. |
 | Help Command | Made the help command dynamic and added welcome message for new server members. |
-
+| Calculator | Made a working and basic mathetical calculator. You can use it by using !calc command. | 
 ---
 
 **Note:** This project is being developed as a learning exercise, so I'll be experimenting with different Python concepts and improving the bot as I go.
