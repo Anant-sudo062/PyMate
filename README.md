@@ -31,3 +31,11 @@ While developing PyMate, I want to explore and get comfortable with concepts lik
 - [x] Interactive Python quiz.
 - [x] Server information command.
 - [x] Basic error handling.
+
+**Note:** *I made this project entierly for learning purpose and i have learn't many things such as:*
+- Python dictionaries, lists, loops and conditionals.
+- Functions, modules and imports.
+- Exception handling.
+- Async/await and event-driven programming.
+- Git and GitHub workflow.
+*I will be improving this as i learn more new and advance concepts.*

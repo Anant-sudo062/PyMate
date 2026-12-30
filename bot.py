@@ -3,12 +3,17 @@ import discord
 import os
 import random
 import difflib
+import textwrap
+import sys
 from dotenv import load_dotenv 
 
 load_dotenv()
 guessing_games = {}
 
 TOKEN = os.getenv("DISCORD_TOKEN")
+if not TOKEN:
+    print("Error: DISCORD_TOKEN not found! Check your .env file.")
+    sys.exit(1)
 
 #Setting up intents for the bot
 intents = discord.Intents.default()
@@ -106,6 +111,12 @@ async def on_message(message):
     #Responding to user's message
         if message.content == "!hello":
             await message.channel.send( "Hello! Welcome to the server! How can i help you? (Use !help to see all commands)")
+        elif message.content == "!hi":
+            await message.channel.send("Hello there! How are you doing today?")
+        elif message.content == "!hey":
+            await message.channel.send("Hey! What's up")
+        elif message.content == "!bye" or message.content == "!goodbye" or message.content == "!see you":
+            await message.channel.send("Goodbye! Have a nice day!")
         
         elif message.content == "!help":
             help_text = "Here are some commands you can use:\n"
@@ -115,7 +126,7 @@ async def on_message(message):
             await message.channel.send(help_text)
             
         #Calculator
-        elif message.content.startswith("!calc"):
+        elif message.content == "!calc" or message.content.startswith("!calc"):
             try:
                 parts = message.content.split()
                 if len(parts) != 4:
@@ -159,7 +170,7 @@ async def on_message(message):
                 quiz_text += option + "\n"
             await message.channel.send(quiz_text)    
 
-        elif message.content.startswith("!answer"):
+        elif message.content == "!answer" or message.content.startswith("!answer"):
             parts = message.content.split()
             if len(parts) != 2:
                 await message.channel.send("Invalid command format :\nUse -- !answer <option>")
@@ -321,17 +332,21 @@ async def on_message(message):
 async def on_member_join(member):
     channel = discord.utils.get(member.guild.text_channels, name="welcome")
     if channel:
-        welcome_message = f"""Welcome to the server, {member.mention}!
-                           I'm PyMate, your friendly server assistant.
-                           
-                           Here's how you can interact with me:
-                           * !hello - Say hello
-                           * !hi - Greeting
-                           * !hey - Start a conversation
-                           * !bye - Say goodbye
-                           * !help - View all available commands
-                           
-                           Feel free to chat with me anytime! 
-                           Enjoy your stay!"""
+        welcome_message = textwrap.dedent(f"""
+                                          Welcome to the server, {member.mention}!
+                                          I'm PyMate, your friendly server assistant.
+                                            
+                                          Here's how you can interact with me:
+                                          
+                                          !hello - Say hello
+                                          !hi - Greeting
+                                          !hey - Start a conversation
+                                          !bye - Say goodbye
+                                          !help - View all available commands
+                                            
+                                          Feel free to chat with me anytime! 
+                                          Enjoy your stay!""")
         await channel.send(welcome_message)
+        
+
 bot.run(TOKEN)
