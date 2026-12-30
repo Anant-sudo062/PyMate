@@ -30,6 +30,7 @@ commands = {
     "!quiz" : "Start a python quiz",
     "!answer" : "Answer quiz questions",
     "!exit" : "Exit the quiz",
+    "!serverinfo" : "Get server details",
     "!help" : "View all available commands"
 }
 
@@ -211,6 +212,34 @@ async def on_message(message):
         else:
             await message.channel.send("You don't have an active quiz.")
             return
+    
+    #Server-Information
+    elif message.content.startswith("!serverinfo"):
+        if message.content != "!serverinfo":
+            await message.channel.send("Invalid format! Use !serverinfo")
+            return
+
+        if message.guild is None:
+            await message.channel.send("This command can only be used in the server.")
+            return
+        #Server details
+        serv_name = message.guild.name
+        serv_id = message.guild.id
+        serv_mem_count = message.guild.member_count
+        serv_create_date = message.guild.created_at.strftime("%d %B, %Y")
+        serv_owner = message.guild.owner
+        serv_owner_name = serv_owner.name if serv_owner else "Unknown"
+
+        await message.channel.send(
+            f"Server details:\n"
+            f"Server name -- {serv_name}\n"
+            f"Server ID -- {serv_id}\n"
+            f"Server Members -- {serv_mem_count}\n"
+            f"Server Owner -- {serv_owner_name}\n"
+            f"Server Creation Date -- {serv_create_date}"
+        )
+        return
+            
     #Number-guess game
     elif message.content == "!guess":
         guessing_games[message.author.id] = {
