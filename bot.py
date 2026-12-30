@@ -17,6 +17,7 @@ intents.members = True
 
 bot = discord.Client(intents=intents)
 
+#COMMANDS
 commands = {
     "!hello" : "Say hello to PyMate",
     "!hi" : "Greet PyMate",
@@ -26,8 +27,67 @@ commands = {
     "!see you" : "Say goodbye",
     "!calc" : "Perform basic mathematical calculations",
     "!guess" : "Start a number-guessing game",
+    "!quiz" : "Start a python quiz",
+    "!answer" : "Answer quiz questions",
+    "!exit" : "Exit the quiz",
     "!help" : "View all available commands"
 }
+
+#QUIZ
+quiz_questions = [
+    {
+        "question" : "Which of the following is a valid and legal variable name in Python?",
+        "options" : ["A. 2nd_place", "B. my-name", "C. class", "D. user_age"],
+        "answer" : "D"
+    },
+    {
+        "question" : "What is the data type of the result of the expression 10 / 2 in Python?",
+        "options" : ["A. float", "B. int", "C. str", "D. bool"],
+        "answer" : "A"
+    },
+    {
+        "question" : "What will be the output of print('py' + 'thon')?",
+        "options" : ["A. py thon", "B. py+thon", "C. python", "D. TypeError"],
+        "answer" : "C"
+    },
+    {
+        "question" : "What does the expression 5 != 5 evaluate to in Python?",
+        "options" : ["A. True", "B. None", "C. 5", "D. False"],
+        "answer" : "D"
+    },
+    {
+        "question" : "What will type(True) return in Python?",
+        "options" : ["A. <class 'int'>", "B. <class 'bool'>", "C. <class 'str'>", "D. <class 'float'>"],
+        "answer" : "B"
+    },
+    {
+        "question" : "Which of the following Python data types is immutable?",
+        "options" : ["A. list", "B. set", "C. tuple", "D. dict"],
+        "answer" : "C"
+    },
+    {
+        "question" : "What is the output of print(`2 ** 3 ** 2`) in Python?",
+        "options" : ["A. 64", "B. 18", "C. 512", "D. 723"],
+        "answer" : "C"
+    },
+    {
+        "question" : "What is the output of print(`2 * 3 / 2`) in Python?",
+        "options" : ["A. 4", "B. 3.0", "C. 3", "D. 2"],
+        "answer" : "B"
+    },
+    {
+        "question" : "Which data type is used for integer values?",
+        "options" : ["A. int", "B. double", "C. list", "D. float"],
+        "answer" : "A"
+    },
+    {
+        "question" : "Which function is used to take input in Python?",
+        "options" : ["A. int", "B. scanf()", "C. input()", "D. pow()"],
+        "answer" : "C"
+    }
+]
+
+active_quizzes = {}
 
 @bot.event
 async def on_ready():
@@ -82,7 +142,75 @@ async def on_message(message):
         
         except ZeroDivisionError:
             await message.channel.send("Cannot divide by zero")
+    
+    #Quiz
+    elif message.content == "!quiz":
+        active_quizzes[message.author.id] = {
+            "question_index" : 0,
+            "score" : 0
+        }
+        question_index = active_quizzes[message.author.id]["question_index"]
+        question = quiz_questions[question_index]
+        quiz_text = question["question"] + "\n"
+
+        for option in question["options"]:
+            quiz_text += option + "\n"
+        await message.channel.send(quiz_text)    
+
+    elif message.content.startswith("!answer"):
+        parts = message.content.split()
+        if len(parts) != 2:
+            await message.channel.send("Invalid command format :\nUse -- !answer <option>")
+            return
+        
+        if message.author.id not in active_quizzes:
+            await message.channel.send("You haven't started a quiz yet! Use !quiz to begin.")
+            return
+        
+        question_index = active_quizzes[message.author.id]["question_index"]
+        question = quiz_questions[question_index]
+        user_answer = parts[1].upper()
+        
+        if user_answer not in ['A', 'B', 'C', 'D']:
+            await message.channel.send("Invalid answer")
+            return
+        
+        if user_answer == question["answer"]:
+            await message.channel.send("Correct answer!")
+            active_quizzes[message.author.id]["score"] += 1
+        else:
+            await message.channel.send("Wrong answer!")
+        
+        active_quizzes[message.author.id]["question_index"] += 1
+        
+        if active_quizzes[message.author.id]["question_index"] >= len(quiz_questions):
+            final_score = active_quizzes[message.author.id]["score"]
             
+            await message.channel.send(f"Quiz finished! Your final score is {final_score}/{len(quiz_questions)}")
+            del active_quizzes[message.author.id]
+            return
+        else:
+            question_index = active_quizzes[message.author.id]["question_index"]
+            question = quiz_questions[question_index]
+            quiz_text = question["question"] + "\n"
+
+            for option in question["options"]:
+                quiz_text += option + "\n"
+
+            await message.channel.send(quiz_text)
+    elif message.content.upper() in ["A", "B", "C", "D"]:
+        if message.author.id in active_quizzes:
+            await message.channel.send("Invalid format! Please use !answer followed by your option. Example: !answer B")
+            return
+    
+    elif message.content == "!exit":
+        if message.author.id in active_quizzes:
+            del active_quizzes[message.author.id]
+            await message.channel.send("You have exited the Quiz.")
+            return
+        else:
+            await message.channel.send("You don't have an active quiz.")
+            return
     #Number-guess game
     elif message.content == "!guess":
         guessing_games[message.author.id] = {
@@ -155,6 +283,8 @@ async def on_message(message):
                 await message.channel.send(
                     f"Unknown command! Did you mean {matches[0]}?"
                 )
+                
+
 @bot.event
 async def on_member_join(member):
     channel = discord.utils.get(member.guild.text_channels, name="welcome")

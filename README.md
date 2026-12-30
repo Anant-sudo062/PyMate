@@ -13,20 +13,13 @@ While developing PyMate, I want to explore and get comfortable with concepts lik
 - Lists, dictionaries and other Python data structures.
 - Conditional statements and loops.
 - Exception handling.
-- Working with external APIs and Python libraries.
-- Handling environment variables and sensitive information.
 
 ## Tech Stack
 
-- **Language:** Python 3.12
-- **Library:** discord.py
-- **Environment:** Python Virtual Environment (`venv`)
-- **Configuration:** python-dotenv
-- **Version Control:** Git and GitHub
-
-## Features & Development Progress
-
-I'm developing PyMate step by step and will keep updating this section as I implement new features.
+- Python 3.12
+- Python Virtual Environment (`venv`)
+- python-dotenv
+- Git and GitHub
 
 ### Planned Features
 
@@ -35,22 +28,6 @@ I'm developing PyMate step by step and will keep updating this section as I impl
 - [x] Help command.
 - [x] Basic calculator.
 - [x] Number guessing game.
-- [ ] Interactive Python quiz.
+- [x] Interactive Python quiz.
 - [ ] Server information command.
 - [ ] Basic error handling.
-
-### Development Updates
-
-I'll be committing changes regularly as I work on different parts of the project. This section will track what I've added and improved during development.
-
-| Development Stage | Updates |
-|---|---|
-| Initial Setup | Created the project folder, virtual environment and installed `discord.py`. |
-| Bot Configuration | Created the Discord application and added the bot to my testing server. |
-| Bot Connection | Connected the bot to Discord using dicord.py and configured intents and the ready event. |
-| Help Command | Made the help command dynamic and added welcome message for new server members. |
-| Calculator | Made a working and basic mathetical calculator. You can use it by using !calc command. | 
-| Number Guessing Game | Made a number guessing game. You can start it by using !guess command. |
----
-
-**Note:** This project is being developed as a learning exercise, so I'll be experimenting with different Python concepts and improving the bot as I go.
