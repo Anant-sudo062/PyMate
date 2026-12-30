@@ -30,4 +30,4 @@ While developing PyMate, I want to explore and get comfortable with concepts lik
 - [x] Number guessing game.
 - [x] Interactive Python quiz.
 - [x] Server information command.
-- [ ] Basic error handling.
+- [x] Basic error handling.
